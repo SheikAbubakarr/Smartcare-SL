@@ -1,0 +1,1 @@
+crudPage("clinic-services","Clinic Services","/services",[{name:"name",label:"Service Name"},{name:"description",label:"Description"},{name:"price",label:"Price"},{name:"duration_minutes",label:"Duration Minutes"},{name:"is_available",label:"Is Available true/false"}],{price:"number",duration_minutes:"number",is_available:"boolean"});

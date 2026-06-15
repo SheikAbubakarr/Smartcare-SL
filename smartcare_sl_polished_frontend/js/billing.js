@@ -1,0 +1,11 @@
+
+let bills = [];
+document.addEventListener("DOMContentLoaded", async () => {
+  protect();
+  layout("billing", `<div class="title"><div><h1>Billing</h1><p>Create bills, view bills and update payment status.</p></div><button class="btn" onclick="openB()">+ Create Bill</button></div><div class="card"><table><thead><tr><th>ID</th><th>Patient</th><th>Service Fee</th><th>Lab Fee</th><th>Medicine Fee</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="body"></tbody></table></div><div id="modal" class="modal hide"><div class="card"><div class="title"><h2>Bill</h2><button class="btn red" onclick="modal.classList.add('hide')">Close</button></div><div class="form"><input id="patient_id" placeholder="Patient ID"><input id="service_fee" placeholder="Service Fee"><input id="lab_fee" placeholder="Lab Fee"><input id="medicine_fee" placeholder="Medicine Fee"><input id="payment_method" placeholder="Payment Method"><select id="payment_status"><option>Unpaid</option><option>Paid</option></select><button class="btn" onclick="saveB()">Save Bill</button></div></div></div>`);
+  loadB();
+});
+async function loadB(){try{bills=await api("/billing/");body.innerHTML=(Array.isArray(bills)?bills:[]).map(b=>`<tr><td>${b.id}</td><td>${b.patient_id}</td><td>${b.service_fee}</td><td>${b.lab_fee}</td><td>${b.medicine_fee}</td><td>${b.total_amount}</td><td><span class="tag">${b.payment_status}</span></td><td><button class="btn green" onclick="pay(${b.id})">Mark Paid</button></td></tr>`).join("")||"<tr><td colspan='8'>No bills</td></tr>"}catch{toast("Could not load bills")}}
+function openB(){modal.classList.remove("hide")}
+async function saveB(){const payload=clean({patient_id:num("patient_id"),service_fee:num("service_fee")||0,lab_fee:num("lab_fee")||0,medicine_fee:num("medicine_fee")||0,payment_method:val("payment_method"),payment_status:val("payment_status")});try{await api("/billing/",{method:"POST",body:JSON.stringify(payload)});toast("Bill created");modal.classList.add("hide");loadB()}catch{toast("Bill creation failed")}}
+async function pay(id){try{await api(`/billing/${id}/status?status=Paid`,{method:"PUT"});toast("Payment updated");loadB()}catch{toast("Payment update failed")}}

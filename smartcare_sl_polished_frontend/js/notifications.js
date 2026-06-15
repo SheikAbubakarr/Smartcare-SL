@@ -1,0 +1,1 @@
+crudPage("notifications","Notifications","/notifications",[{name:"recipient",label:"Recipient"},{name:"title",label:"Title"},{name:"message",label:"Message"}]);

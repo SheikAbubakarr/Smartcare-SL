@@ -1,0 +1,1 @@
+crudPage("laboratory","Laboratory","/laboratory",[{name:"patient_id",label:"Patient ID"},{name:"doctor_id",label:"Doctor ID"},{name:"test_name",label:"Test Name"},{name:"status",label:"Status"},{name:"result",label:"Result"},{name:"technician_notes",label:"Technician Notes"}],{patient_id:"number",doctor_id:"number"});

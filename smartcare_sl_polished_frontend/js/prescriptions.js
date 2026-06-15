@@ -1,0 +1,1 @@
+crudPage("prescriptions","Prescriptions","/prescriptions",[{name:"medical_record_id",label:"Medical Record ID"},{name:"medicine_name",label:"Medicine Name"},{name:"dosage",label:"Dosage"},{name:"frequency",label:"Frequency"},{name:"duration",label:"Duration"},{name:"instructions",label:"Instructions"}],{medical_record_id:"number"});

@@ -1,0 +1,1 @@
+crudPage("medical-records","Medical Records","/medical-records",[{name:"patient_id",label:"Patient ID"},{name:"doctor_id",label:"Doctor ID"},{name:"symptoms",label:"Symptoms"},{name:"diagnosis",label:"Diagnosis"},{name:"treatment",label:"Treatment"},{name:"notes",label:"Notes"}],{patient_id:"number",doctor_id:"number"});
